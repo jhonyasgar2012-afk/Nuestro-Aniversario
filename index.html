@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti, Alice</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Segoe UI',Tahoma,sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    min-height:100vh; color:#333; overflow-x:hidden;
+  }
+  .corazon {
+    position:fixed; font-size:20px; color:rgba(233,30,99,.5);
+    animation:flotar 8s linear infinite; pointer-events:none; z-index:1;
+  }
+  @keyframes flotar {
+    0%   { transform:translateY(100vh) scale(.6); opacity:0; }
+    10%  { opacity:1; }
+    90%  { opacity:1; }
+    100% { transform:translateY(-10vh) scale(1.2); opacity:0; }
+  }
+  .contenedor {
+    position:relative; z-index:2; max-width:680px; margin:0 auto;
+    padding:60px 20px;
+  }
+  .tarjeta {
+    background:rgba(255,255,255,.93); border-radius:24px;
+    padding:45px 35px; box-shadow:0 15px 40px rgba(0,0,0,.18);
+    text-align:center; margin-bottom:25px;
+  }
+  h1 { color:#e91e63; font-size:2.2rem; margin-bottom:10px; }
+  h2 { color:#e91e63; margin-bottom:15px; }
+  .fecha { color:#888; margin-bottom:28px; }
+  .contador {
+    background:#fff0f4; border:2px dashed #f48fb1; border-radius:16px;
+    padding:22px; margin-bottom:25px;
+  }
+  .contador .numero {
+    font-size:3rem; font-weight:bold; color:#e91e63; display:block;
+  }
+  .contador .etiqueta { color:#a55; font-size:.95rem; }
+  .mensaje { font-size:1.15rem; line-height:1.8; color:#444; }
+  .firma { color:#999; font-style:italic; margin-top:25px; }
+  .boton {
+    background:#e91e63; color:#fff; border:none; padding:14px 32px;
+    border-radius:30px; font-size:1rem; cursor:pointer; margin-top:20px;
+    transition:background .3s;
+  }
+  .boton:hover { background:#c2185b; }
+  #secreto {
+    display:none; margin-top:22px; padding:20px; background:#fff0f4;
+    border-radius:14px; color:#c2185b; line-height:1.7;
+  }
+  #carta {
+    display:none; margin-top:22px; padding:25px; background:#fff0f4;
+    border-radius:14px; color:#444; line-height:1.8; text-align:left;
+    animation: abrirCarta .8s ease forwards;
+    transform-origin: top;
+  }
+  @keyframes abrirCarta {
+    0% { opacity:0; transform: scale(.8) translateY(30px) rotate(-2deg); }
+    100% { opacity:1; transform: scale(1) translateY(0) rotate(0); }
+  }
+  .sobre {
+    font-size:3rem; animation: latido 1s infinite;
+  }
+  @keyframes latido {
+    0%,100% { transform:scale(1); }
+    50% { transform:scale(1.2); }
+  }
+  #finalContador {
+    display:none;
+    animation: abrirCarta .8s ease forwards;
+  }
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+  <!-- 1. PRIMERO: TEXTO ROMANTICO CON ANIMACION -->
+  <div class="tarjeta">
+    <div class="sobre">💌</div>
+    <h1>Para ti, Alice</h1>
+    <h2>Una carta para ti</h2>
+    <p class="mensaje">Tengo algo que decirte...</p>
+    <button class="boton" onclick="abrirCarta()">
+      Abrir carta 💖
+    </button>
+
+    <div id="carta">
+      <p>Hola Alice, mi niña bonita.</p>
+      <br>
+      <p>
+        Si abriste esto es porque hoy es un día especial, hoy cumplimos
+        un año. Un año de risas, de enojos tontos, de "ya no me hables"
+        y a los 2 minutos ya me estás hablando otra vez jaja.
+      </p>
+      <br>
+      <p>
+        ¿Te acuerdas del 23 de diciembre de 2025? Yo sí, y me acuerdo perfecto.
+        Fue el día que todo empezó, el día que sin darme cuenta
+        me ganaste el corazón y ya no me lo quisiste devolver.
+      </p>
+      <br>
+      <p>
+        Alice, tú eres esa persona que me alegra el día con solo un "hola".
+        Eres la que me hace reír cuando estoy aburrido,
+        la que me regaña cuando hago tonterías,
+        y la que me hace sentir que tengo a alguien de verdad a mi lado.
+      </p>
+      <br>
+      <p>
+        La verdad no sé cómo explicarte lo mucho que te quiero,
+        porque por más que escriba, me falta.
+        Solo sé que cuando pienso en ti, sonrío como tonto.
+        Y si me ves sonriendo solo con el teléfono, ya sabes por qué es.
+      </p>
+      <br>
+      <p>
+        Gracias por aguantarme, porque sé que no soy fácil jaja.
+        Gracias por tu paciencia, por tus mensajes, por tus "te amo"
+        que me arreglan el día, y por quedarte conmigo todo este año.
+      </p>
+      <br>
+      <p>
+        Yo no sé qué nos espera, pero si es contigo, yo me apunto a todo.
+        A los años, a los planes, a los sueños, a las locuras,
+        a todo lo que venga, pero juntos.
+      </p>
+      <br>
+      <p>
+        Feliz aniversario, mi Alice. Eres mi favorita, mi bonita,
+        mi enojona, mi todo.
+      </p>
+      <br>
+      <p>Te amo demasiado, y eso no va a cambiar.</p>
+      <br>
+      <p style="text-align:right; font-style:italic; color:#999;">
+        Tu Jhonatan, el que te ama ❤️
+      </p>
+    </div>
+  </div>
+
+  <!-- 2. AL FINAL: BOTON + CONTADOR -->
+  <div class="tarjeta">
+    <h1>Feliz aniversario, Alice</h1>
+    <p class="fecha">Desde el 23 de diciembre de 2025</p>
+
+    <p class="mensaje">
+      Gracias por estar ahí, por las risas, por los abrazos y por
+      hacer que todo sea mejor. Te amo.
+    </p>
+
+    <button class="boton" onclick="mostrarFinal()">
+      Presiona aquí 💌
+    </button>
+
+    <div id="finalContador">
+      <div id="secreto" style="display:block; margin-top:22px;">
+        <p>
+          Si pudiera pedirte una cosa, sería que siguiéramos sumando días
+          juntos. Eres mi lugar favorito.
+        </p>
+      </div>
+
+      <div class="contador" style="margin-top:25px;">
+        <span class="numero" id="dias">0</span>
+        <span class="etiqueta">días juntos y contando</span>
+      </div>
+    </div>
+
+    <p class="firma">Con todo mi amor, Jhonatan</p>
+  </div>
+
+</div>
+
+<script>
+  const fechaInicio = new Date('2025-12-23');
+  const dias = Math.floor((new Date() - fechaInicio) / 86400000);
+  document.getElementById('dias').textContent = dias.toLocaleString('es');
+
+  for (let i = 0; i < 18; i++) {
+    const c = document.createElement('div');
+    c.className = 'corazon';
+    c.textContent = '❤';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.animationDelay = Math.random() * 8 + 's';
+    c.style.fontSize = (14 + Math.random() * 20) + 'px';
+    document.body.appendChild(c);
+  }
+
+  function abrirCarta() {
+    const carta = document.getElementById('carta');
+    carta.style.display = 'block';
+    for (let i = 0; i < 12; i++) {
+      const c = document.createElement('div');
+      c.className = 'corazon';
+      c.textContent = '❤';
+      c.style.left = (30 + Math.random() * 40) + 'vw';
+      c.style.top = '50vh';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 8000);
+    }
+  }
+
+  function mostrarFinal() {
+    document.getElementById('finalContador').style.display = 'block';
+  }
+</script>
+</body>
+</html>
